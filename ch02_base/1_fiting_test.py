@@ -42,6 +42,18 @@ ax[0].text(-3,1.3,train_loss)
 
 #正好拟合
 #特征工程
+poly5 = PolynomialFeatures(degree=5)
+x_train2 = poly5.fit_transform(x_train)
+x_test2 = poly5.transform(x_test)
+#4.训练模型
+
+model.fit(x_train2,y_train)#监督学习
+
+#查看
+
+ax[1].plot(x,model.predict(poly5.transform(x)),color='r')
+#过拟合
+#特征工程
 poly20 = PolynomialFeatures(degree=20)
 x_train3 = poly20.fit_transform(x_train)
 x_test3 = poly20.transform(x_test)
@@ -50,7 +62,6 @@ x_test3 = poly20.transform(x_test)
 model.fit(x_train3,y_train)#监督学习
 #查看
 ax[2].plot(x,model.predict(poly20.transform(x)),color='r')
-
 #5.测试，计算误差
 y_pred3 = model.predict(x_test3)
 test_loss3 = mean_squared_error(y_test,y_pred3)
@@ -61,14 +72,7 @@ print(model.coef_)
 print(model.intercept_)
 #画线
 
-#过拟合
-#特征工程
-poly5 = PolynomialFeatures(degree=5)
-x_train2 = poly5.fit_transform(x_train)
-x_test2 = poly5.transform(x_test)
-#4.训练模型
 
-model.fit(x_train2,y_train)#监督学习
-#查看
+
 
 plt.show()
