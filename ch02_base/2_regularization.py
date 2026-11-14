@@ -69,7 +69,4 @@ ax[0,2].text(-3,1.1,f"测试集均方误差：{test_loss3:.4f}")
 #显示所有系数的柱状图
 ax[1,2].bar(np.arange(21), model.coef_.reshape(-1))
 
-
-
-
 plt.show()

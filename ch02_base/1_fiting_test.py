@@ -72,7 +72,4 @@ print(model.coef_)
 print(model.intercept_)
 #画线
 
-
-
-
 plt.show()
